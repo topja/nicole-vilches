@@ -8,6 +8,7 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','AW-18581044703');
 // Mide los clics en enlaces de WhatsApp como contacto
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='contacto'){gtag('event','contacto_formulario');}},true);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a){gtag('event','contacto_whatsapp',{link_url:a.href});}},true);
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -98,6 +99,18 @@ a{color:inherit}
 .mail{font-family:var(--f-display);font-size:1.5rem;color:var(--ink);user-select:all;word-break:break-all}
 .close .mail{color:var(--ink)}
 .copied{font-size:.82rem;min-height:1.2em}
+.close-left{display:grid;gap:24px;align-content:start}
+.contact-card .field{display:grid;gap:4px}
+.contact-card label{font-size:.78rem;font-weight:600;color:var(--muted)}
+.contact-card input,.contact-card select,.contact-card textarea{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;width:100%;min-width:0}
+.contact-card textarea{resize:vertical}
+.contact-card input:focus,.contact-card select:focus,.contact-card textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.contact-card .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.contact-card button[type=submit]{justify-self:start}
+.contact-card .fine{font-size:.78rem;color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (max-width:560px){.contact-card .row2{grid-template-columns:1fr}}
+
 .channels{margin:0;display:grid;gap:12px}
 .channels dt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .channels dd{margin:2px 0 0}
@@ -151,7 +164,7 @@ footer .wrap{padding-block:22px;border-top:1px solid var(--line);display:flex;ju
         <p class="lead">Auditorías de planta, certificaciones HACCP y GFSI, y acompañamiento en el desarrollo de productos, etiquetas y requisitos legales.</p>
         <div class="actions">
           <a class="btn" href="https://wa.me/56991748857?text=Hola%2C%20quiero%20cotizar%20una%20asesor%C3%ADa" target="_blank" rel="noopener">Conversemos por WhatsApp</a>
-          <a class="btn ghost" href="#servicios">Ver servicios</a>
+          <a class="btn ghost" href="#contacto">Dejar mis datos</a>
         </div>
         <ul class="facts">
           <li><b>+12 años</b><span>en la industria</span></li>
@@ -222,15 +235,12 @@ footer .wrap{padding-block:22px;border-top:1px solid var(--line);display:flex;ju
 
   <section class="close">
     <div class="wrap">
-      <div>
-        <p class="kicker">Trayectoria</p>
-        <h2>Experiencia desde la planta hasta la góndola</h2>
-        <p>Fui Jefa de Calidad en una planta certificada BRC y Product Manager de marcas propias en retail. Hoy asesoro a empresas y emprendimientos para certificar sus plantas y lanzar productos que cumplan la normativa.</p>
-      </div>
-      <div class="contact-card" id="contacto">
-        <p class="kicker">Contacto</p>
-        <h2>Conversemos sobre tu proyecto</h2>
-        <p>Cuéntame en qué etapa estás y te respondo con una propuesta. Puedes escribir por WhatsApp, llamar o enviar un correo.</p>
+      <div class="close-left">
+        <div>
+          <p class="kicker">Trayectoria</p>
+          <h2>Experiencia desde la planta hasta la góndola</h2>
+          <p>Fui Jefa de Calidad en una planta certificada BRC y Product Manager de marcas propias en retail. Hoy asesoro a empresas y emprendimientos para certificar sus plantas y lanzar productos que cumplan la normativa.</p>
+        </div>
         <dl class="channels">
           <div><dt>WhatsApp y teléfono</dt><dd><a class="mail" href="https://wa.me/56991748857?text=Hola%2C%20quiero%20cotizar%20una%20asesor%C3%ADa" target="_blank" rel="noopener">+56 9 9174 8857</a></dd></div>
           <div><dt>Correo</dt><dd class="mail" id="mail">nicolelisette@gmail.com</dd></div>
@@ -242,6 +252,36 @@ footer .wrap{padding-block:22px;border-top:1px solid var(--line);display:flex;ju
         </div>
         <p class="copied" id="copied" aria-live="polite"></p>
       </div>
+
+      <form class="contact-card" id="contacto" action="https://formsubmit.co/nicolelisette@gmail.com" method="POST">
+        <p class="kicker">Contacto</p>
+        <h2>Cuéntanos tu proyecto</h2>
+        <p>Déjanos tus datos y te respondemos en menos de 24 horas hábiles con una propuesta.</p>
+        <input type="hidden" name="_subject" value="Nueva consulta desde nvconsultora.cl">
+        <input type="hidden" name="_next" value="https://nvconsultora.cl/gracias.html">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="Nombre" required autocomplete="name"></div>
+        <div class="field"><label for="f-empresa">Empresa o emprendimiento</label><input id="f-empresa" name="Empresa" autocomplete="organization"></div>
+        <div class="row2">
+          <div class="field"><label for="f-tel">WhatsApp o teléfono</label><input id="f-tel" name="Telefono" type="tel" required autocomplete="tel" placeholder="+56 9 ..."></div>
+          <div class="field"><label for="f-mail">Correo</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="field"><label for="f-tema">¿En qué te podemos ayudar?</label>
+          <select id="f-tema" name="Servicio" required>
+            <option value="">Elige una opción</option>
+            <option>Resolución sanitaria o permisos</option>
+            <option>Lanzar un producto nuevo</option>
+            <option>Auditoría o certificación de planta (HACCP, GFSI)</option>
+            <option>Etiquetado y sellos</option>
+            <option>Bebidas alcohólicas (SAG)</option>
+            <option>Otro</option>
+          </select></div>
+        <div class="field"><label for="f-msg">Cuéntanos brevemente</label><textarea id="f-msg" name="Mensaje" rows="3" placeholder="Por ejemplo: tengo una mermelada artesanal y quiero venderla en almacenes."></textarea></div>
+        <button class="btn" type="submit">Enviar consulta</button>
+        <p class="fine">Tus datos solo se usan para responder tu consulta.</p>
+      </form>
     </div>
   </section>
 </main>
